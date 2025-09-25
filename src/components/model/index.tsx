@@ -1,17 +1,17 @@
-import React, { useState } from 'react'
+import React from 'react'
 import { Button } from '../stories/Button'
 import { Model } from '../stories/Model'
+import { TestStore } from '../../../stores/test'
 
 
 const ModelPage = () => {
-    const [show, setShow] = useState(false)
-
+const testStore = TestStore.useContainer();
     return (
         <div>
-            <Button onClick={() => setShow(true)}>click me</Button>
-            <Model close={setShow} model={show} >
+            <Button onClick={() => testStore.setShow(true)}>click mee</Button>
+            <Model close={testStore.setShow} model={testStore.show} >
                 <div style={{ background: "white", width: "500px", height: "400px" }}>
-                    ajith
+                    ajithey
                 </div>
 
             </Model>
